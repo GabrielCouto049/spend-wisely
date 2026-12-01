@@ -1,0 +1,217 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/DMSans-Variable.ttf");
+}
+
+@theme {
+  /* Tipografia */
+  --font-sans: "DM Sans", system-ui, sans-serif;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.5;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+
+  --text-brand: 1.125rem;
+  --text-brand--line-height: 1.333;
+
+  --text-section-title: 1.1rem;
+  --text-section-title--line-height: 1.4;
+
+  --text-page-title: 1.85rem;
+  --text-page-title--line-height: 1.25;
+
+  --text-highlight: 2.5rem;
+  --text-highlight--line-height: 1.2;
+
+  --font-weight-regular: var(--font-weight-normal);
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Cores */
+  --color-neutral-50: #f6f8fb;
+  --color-neutral-100: #e9edf4;
+  --color-neutral-200: #d6dde8;
+  --color-neutral-300: #bdc8d8;
+  --color-neutral-400: #9aa8bd;
+  --color-neutral-500: #78889f;
+  --color-neutral-600: #5b6b82;
+  --color-neutral-700: #465469;
+  --color-neutral-800: #333f50;
+  --color-neutral-900: #252f3d;
+  --color-neutral-950: #161d27;
+
+  --color-base-50: #f0f5ff;
+  --color-base-200: #b5cfff;
+  --color-base-400: #5e92ff;
+  --color-base-600: #0022ff;
+  --color-base-950: #000079;
+
+  --color-chart-1: #2563eb;
+  --color-chart-2: #16a34a;
+  --color-chart-3: #dc2626;
+  --color-chart-4: #ca8a04;
+  --color-chart-5: #9333ea;
+  --color-chart-6: #0891b2;
+  --color-chart-7: #ea580c;
+  --color-chart-8: #db2777;
+  --color-chart-9: #4d7c0f;
+  --color-chart-10: #0f766e;
+  --color-chart-11: #b45309;
+  --color-chart-12: #475569;
+
+  --color-destructive: #dc2626;
+
+  /* Bordas e sombras */
+  --radius-sm: 0.25rem;
+  --radius: var(--radius-sm);
+  --color-border-soft: var(--color-neutral-200);
+  --shadow-soft: 0 1px 2px rgb(22 29 39 / 0.05),
+    0 4px 12px rgb(22 29 39 / 0.04);
+
+  /* Espaçamento */
+  --spacing-badge-inset: calc(var(--spacing) * 1);
+  --spacing-inline-gap: calc(var(--spacing) * 2);
+  --spacing-label-control: calc(var(--spacing) * 2);
+  --spacing-control-block: calc(var(--spacing) * 2);
+  --spacing-heading-gap: calc(var(--spacing) * 3);
+  --spacing-control-inset: calc(var(--spacing) * 3);
+  --spacing-control-inline: calc(var(--spacing) * 4);
+  --spacing-cell-inset: calc(var(--spacing) * 4);
+  --spacing-card-inset: calc(var(--spacing) * 6);
+  --spacing-panel-inset: calc(var(--spacing) * 6);
+  --spacing-group-gap: calc(var(--spacing) * 6);
+  --spacing-section-gap: calc(var(--spacing) * 8);
+  --spacing-page-inset: calc(var(--spacing) * 10);
+  --spacing-shell-inset: calc(var(--spacing) * 12);
+}
+
+@media screen and (max-width: 768px) {
+  /*Espaçamento 25% menor para celulares*/
+  :root {
+    --spacing-badge-inset: calc(var(--spacing) * 0.75);
+    --spacing-inline-gap: calc(var(--spacing) * 1.5);
+    --spacing-label-control: calc(var(--spacing) * 1.5);
+    --spacing-control-block: calc(var(--spacing) * 1.5);
+    --spacing-heading-gap: calc(var(--spacing) * 2.5);
+    --spacing-control-inset: calc(var(--spacing) * 2.5);
+    --spacing-control-inline: calc(var(--spacing) * 3);
+    --spacing-cell-inset: calc(var(--spacing) * 3);
+    --spacing-card-inset: calc(var(--spacing) * 5);
+    --spacing-panel-inset: calc(var(--spacing) * 5);
+    --spacing-group-gap: calc(var(--spacing) * 5);
+    --spacing-section-gap: calc(var(--spacing) * 6);
+    --spacing-page-inset: calc(var(--spacing) * 6);
+    --spacing-shell-inset: calc(var(--spacing) * 8);
+  }
+}
+
+.dark {
+  /* Cores */
+  --color-neutral-50: #161d27;
+  --color-neutral-100: #252f3d;
+  --color-neutral-200: #333f50;
+  --color-neutral-300: #465469;
+  --color-neutral-400: #5b6b82;
+  --color-neutral-500: #78889f;
+  --color-neutral-600: #9aa8bd;
+  --color-neutral-700: #bdc8d8;
+  --color-neutral-800: #d6dde8;
+  --color-neutral-900: #e9edf4;
+  --color-neutral-950: #f6f8fb;
+
+  --color-base-50: #000079;
+  --color-base-200: #0016b8;
+  --color-base-400: #416eff;
+  --color-base-600: #7da2ff;
+  --color-base-950: #f0f5ff;
+
+  --color-chart-1: #60a5fa;
+  --color-chart-2: #4ade80;
+  --color-chart-3: #f87171;
+  --color-chart-4: #facc15;
+  --color-chart-5: #c084fc;
+  --color-chart-6: #22d3ee;
+  --color-chart-7: #fb923c;
+  --color-chart-8: #f472b6;
+  --color-chart-9: #a3e635;
+  --color-chart-10: #2dd4bf;
+  --color-chart-11: #fbbf24;
+  --color-chart-12: #94a3b8;
+
+  --color-destructive: #f87171;
+
+  /* Bordas e sombras */
+  --color-border-soft: var(--color-neutral-100);
+
+  --shadow-soft:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 4px 12px rgb(0 0 0 / 0.15);
+}
+
+/* Utilitários de tipografia */
+@utility text-page-title {
+  font-size: var(--text-page-title);
+  line-height: var(--text-page-title--line-height);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-highlight-value {
+  font-size: var(--text-highlight);
+  line-height: var(--text-highlight--line-height);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility text-section-title {
+  font-size: var(--text-section-title);
+  line-height: var(--text-section-title--line-height);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility text-brand {
+  font-size: var(--text-brand);
+  line-height: var(--text-brand--line-height);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-body {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: var(--font-weight-regular);
+}
+
+@utility text-nav-link {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: var(--font-weight-regular);
+}
+
+@utility text-action {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-label {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility text-caption {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  font-weight: var(--font-weight-regular);
+}
+
+@utility text-amount {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}

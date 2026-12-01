@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "./customClasses.css";
+@import "./variables.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: oklch(0.145 0 0 / 0.5);
+  backdrop-filter: blur(4px);
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+@theme inline {
+  --color-background: var(--color-neutral-50);
+  --color-foreground: var(--color-neutral-950);
+  --color-popover: var(--color-neutral-50);
+  --color-primary: var(--color-base-600);
+  --color-primary-foreground: var(--color-neutral-50);
+  --color-secondary: var(--color-neutral-100);
+  --color-secondary-foreground: var(--color-neutral-900);
+  --color-muted: var(--color-neutral-100);
+  --color-muted-foreground: var(--color-neutral-500);
+  --color-border: var(--color-border-soft);
+  --color-input: var(--color-neutral-200);
+  --color-ring: var(--color-base-600);
+  --radius-md: calc(var(--radius) * 1.5);
+  --radius-lg: calc(var(--radius) * 2);
+}
+
+@layer base {
+  * {
+    @apply border-border-soft outline-base-600/50;
+  }
+  body {
+    @apply bg-neutral-50 text-neutral-950;
+  }
+  html {
+    @apply font-sans;
+  }
+}
