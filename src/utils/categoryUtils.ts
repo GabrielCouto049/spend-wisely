@@ -1,6 +1,10 @@
-import type { Category, ExpenseCategory, IncomeCategory } from "@/types/Category";
+import type {
+  Category,
+  ExpenseCategory,
+  IncomeCategory,
+} from "@/types/Category";
 
-import { categoryData } from "./categoriesData";
+import { categoryData } from "../libs/categoriesData";
 
 export function isCategory(id: string): id is Category {
   return isExpenseCategory(id) || isIncomeCategory(id);

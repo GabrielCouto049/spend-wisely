@@ -3,7 +3,7 @@ import type { ExpectedError } from "@/types/ExpectedError";
 import type { TransactionType } from "@/types/Transaction";
 
 import { categoryData } from "@/libs/categoriesData";
-import { isExpenseCategory, isIncomeCategory } from "@/libs/categoryUtils";
+import { isExpenseCategory, isIncomeCategory } from "@/utils/categoryUtils";
 import { errorsData } from "@/libs/errorsData";
 import {
   type TransactionProps,

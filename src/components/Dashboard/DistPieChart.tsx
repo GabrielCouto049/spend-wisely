@@ -1,6 +1,6 @@
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer } from "recharts";
 
-import { isExpenseCategory } from "@/libs/categoryUtils";
+import { isExpenseCategory } from "@/utils/categoryUtils";
 import { getExpenseCategoryColor } from "@/libs/chartColors";
 import { useGlobalStore } from "@/store/useGlobalStore";
 import getCurrentMonthStats from "@/utils/getCurrentMonthStats";

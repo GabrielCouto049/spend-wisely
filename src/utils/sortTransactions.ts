@@ -1,7 +1,7 @@
 import type { TransactionProps } from "@/libs/transactionPropsLabels";
 import type { StoreTransaction } from "@/types/Transaction";
 
-import { APP_LOCALE } from "@/libs/formatters";
+import { APP_LOCALE } from "@/utils/formatters";
 
 import { translate } from "./translate";
 

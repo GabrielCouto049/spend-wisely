@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 
-import { formatCurrency } from "@/libs/formatters";
+import { formatCurrency } from "@/utils/formatters";
 
 import Card from "../shared/Card";
 
@@ -12,7 +12,8 @@ export interface InfoCardProps {
 }
 
 export default function InfoCard({ Icon, info, title, value }: InfoCardProps) {
-  const displayValue = typeof value === "number" ? formatCurrency(value) : value;
+  const displayValue =
+    typeof value === "number" ? formatCurrency(value) : value;
 
   return (
     <Card>

@@ -9,7 +9,7 @@ import {
   YAxis,
 } from "recharts";
 
-import { formatMonth } from "@/libs/formatters";
+import { formatMonth } from "@/utils/formatters";
 import { useGlobalStore } from "@/store/useGlobalStore";
 
 import ChartEmptyState from "./ChartEmptyState";

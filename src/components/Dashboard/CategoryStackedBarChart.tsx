@@ -13,7 +13,7 @@ import type { ExpenseCategory } from "@/types/Category";
 
 import { categoryData } from "@/libs/categoriesData";
 import { getExpenseCategoryColor } from "@/libs/chartColors";
-import { formatMonth } from "@/libs/formatters";
+import { formatMonth } from "@/utils/formatters";
 import { useGlobalStore } from "@/store/useGlobalStore";
 import { translate } from "@/utils/translate";
 

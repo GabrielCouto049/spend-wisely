@@ -13,7 +13,7 @@ import { useMemo, useState } from "react";
 import type { StoreTransaction } from "@/types/Transaction";
 
 import emptyStateReceipt from "@/assets/images/emptyStateReceipt.svg";
-import { formatCurrency, formatDate } from "@/libs/formatters";
+import { formatCurrency, formatDate } from "@/utils/formatters";
 import {
   type TransactionProps,
   transactionPropsLabels,
