@@ -105,7 +105,7 @@ export default function TransactionList() {
             {({ loading }) => (
               <Button
                 ariaLabel="Baixar lista de transações"
-                disabled={loading}
+                disabled={loading || transactions.length === 0}
                 Icon={Download}
                 toolTip="Baixar lista de transações"
                 variant="secondary"
