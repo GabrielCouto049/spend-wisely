@@ -13,13 +13,16 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: oklch(0.145 0 0 / 0.5);
-  backdrop-filter: blur(4px);
+  background-color: color-mix(in oklab, var(--color-neutral-950) 18%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 body {
   font-family: var(--font-sans);
-  line-height: 1.5;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-size-adjust: from-font;
+  text-rendering: optimizeLegibility;
 }
 
 @theme inline {
@@ -43,10 +46,32 @@ body {
   * {
     @apply border-border-soft outline-base-600/50;
   }
-  body {
-    @apply bg-neutral-50 text-neutral-950;
-  }
+
   html {
     @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-neutral-100 text-neutral-950 antialiased;
+  }
+
+  ::selection {
+    @apply bg-base-200 text-neutral-950;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  td,
+  th {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
   }
 }

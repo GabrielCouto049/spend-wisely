@@ -3,13 +3,13 @@ import type { ExpectedError } from "@/types/ExpectedError";
 import type { TransactionType } from "@/types/Transaction";
 
 import { categoryData } from "@/libs/categoriesData";
-import { isExpenseCategory, isIncomeCategory } from "@/utils/categoryUtils";
 import { errorsData } from "@/libs/errorsData";
 import {
   type TransactionProps,
   transactionPropsLabels,
 } from "@/libs/transactionPropsLabels";
 import { transactionTypeLabels } from "@/libs/transactionTypes";
+import { isExpenseCategory, isIncomeCategory } from "@/utils/categoryUtils";
 
 export type TranslationKind = "category" | "error" | "property" | "type";
 

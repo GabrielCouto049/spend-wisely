@@ -12,7 +12,7 @@ export default function Card({
   return (
     <div
       className={cn(
-        "w-full rounded-sm border border-border-soft bg-neutral-50 p-card-inset shadow-soft",
+        "w-full rounded-sm border border-border-soft bg-neutral-50 p-card-inset shadow-card",
         className,
       )}
     >

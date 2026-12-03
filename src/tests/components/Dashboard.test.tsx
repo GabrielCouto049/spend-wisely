@@ -16,7 +16,7 @@ it("Mostra estado vazio nos gráficos quando não há transações", () => {
   render(<Dashboard />);
 
   expect(
-    screen.getAllByText("Nenhuma transação criada. Crie uma para ver seus gráficos."),
+    screen.getAllByText("Ainda não há dados suficientes"),
   ).toHaveLength(3);
 });
 

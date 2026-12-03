@@ -29,37 +29,50 @@ export default function Dashboard() {
   ];
 
   return (
-    <section className="p-page-inset">
-      <header className="mb-section-gap flex items-center justify-between">
-        <h1 className="text-page-title">Dashboard</h1>
+    <section className="mx-auto flex w-full max-w-7xl flex-col p-page-inset">
+      <header className="mb-section-gap flex flex-col gap-inline-gap">
+        <p className="text-label tracking-wide text-neutral-500 uppercase">
+          Visão geral
+        </p>
+        <h1 className="text-page-title text-neutral-950">Dashboard</h1>   
       </header>
-      <div className="mb-section-gap flex flex-col items-center justify-between gap-group-gap sm:flex-row">
+
+      <div className="mb-section-gap grid grid-cols-1 gap-group-gap md:grid-cols-2">
         {infoCards.map((card) => (
           <InfoCard key={card.title} {...card} />
         ))}
       </div>
 
-      <h2 className="mb-heading-gap text-section-title">
-        Evolução Gastos X Ganhos
-      </h2>
-      <Card className="mb-section-gap">
-        <EvoLineChart />
-      </Card>
-
-      <div className="grid grid-cols-1 gap-group-gap md:grid-cols-2">
-        <div>
-          <h2 className="mb-heading-gap text-section-title">
-            Distribuição de gastos
+      <div className="mb-section-gap flex flex-col gap-heading-gap">
+        <div className="flex flex-col gap-badge-inset">
+          <h2 className="text-section-title text-neutral-950">
+            Evolução Gastos X Ganhos
           </h2>
-          <Card className="flex items-center justify-center">
+        </div>
+        <Card className="p-card-inset">
+          <EvoLineChart />
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 gap-group-gap xl:grid-cols-2">
+        <div className="flex flex-col gap-heading-gap">
+          <div className="flex flex-col gap-badge-inset">
+            <h2 className="text-section-title text-neutral-950">
+              Distribuição de gastos
+            </h2>
+          </div>
+          <Card className="flex min-h-88 items-center justify-center p-card-inset">
             <DistPieChart />
           </Card>
         </div>
-        <div>
-          <h2 className="mb-heading-gap text-section-title">
-            Gastos por categoria
-          </h2>
-          <Card>
+
+        <div className="flex flex-col gap-heading-gap">
+          <div className="flex flex-col gap-badge-inset">
+            <h2 className="text-section-title text-neutral-950">
+              Gastos por categoria
+            </h2>
+          </div>
+          <Card className="min-h-88 p-card-inset">
             <CategoryStackedBarChart />
           </Card>
         </div>

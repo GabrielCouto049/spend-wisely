@@ -1,8 +1,8 @@
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer } from "recharts";
 
-import { isExpenseCategory } from "@/utils/categoryUtils";
 import { getExpenseCategoryColor } from "@/libs/chartColors";
 import { useGlobalStore } from "@/store/useGlobalStore";
+import { isExpenseCategory } from "@/utils/categoryUtils";
 import getCurrentMonthStats from "@/utils/getCurrentMonthStats";
 import { translate } from "@/utils/translate";
 
@@ -30,12 +30,24 @@ export default function DistPieChart() {
   return (
     <ResponsiveContainer height={280} width="100%">
       <PieChart>
-        <Pie data={pieData} dataKey="value" label nameKey="name">
+        <Pie
+          data={pieData}
+          dataKey="value"
+          innerRadius={72}
+          nameKey="name"
+          outerRadius={100}
+          paddingAngle={2}
+          stroke="var(--color-neutral-50)"
+          strokeWidth={2}
+        >
           {pieData.map((entry) => (
             <Cell fill={entry.fill} key={entry.name} />
           ))}
         </Pie>
-        <Legend />
+        <Legend
+          iconType="circle"
+          wrapperStyle={{ color: "var(--color-neutral-700)", fontSize: "0.8125rem" }}
+        />
       </PieChart>
     </ResponsiveContainer>
   );

@@ -161,14 +161,14 @@ export default function TransactionForm({
         <div className="flex flex-col gap-section-gap overflow-y-auto p-card-inset">
           <div className="grid grid-cols-1 gap-group-gap sm:grid-cols-2">
             <label
-              className="flex flex-col gap-inline-gap text-label text-neutral-800"
+              className="flex flex-col gap-badge-inset text-label text-neutral-700"
               htmlFor="transaction-title"
             >
               Título
               <input
                 aria-describedby={titleError ? "transaction-title-error" : undefined}
                 aria-invalid={titleError !== undefined}
-                className="w-full rounded-sm border border-border-soft bg-neutral-50 p-control-inset text-body text-neutral-950 shadow-sm transition-colors placeholder:text-neutral-400 hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-600"
+                className="w-full rounded-sm border border-border-soft bg-neutral-100 p-control-inset text-body text-neutral-950 shadow-sm transition-colors placeholder:text-neutral-400 hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-600 aria-invalid:border-danger-200 aria-invalid:bg-danger-50/30"
                 id="transaction-title"
                 maxLength={MAX_TITLE_LENGTH}
                 onChange={(event) =>
@@ -183,7 +183,7 @@ export default function TransactionForm({
               />
               {titleError && (
                 <span
-                  className="text-caption text-destructive"
+                  className="text-caption text-danger-600"
                   id="transaction-title-error"
                   role="alert"
                 >
@@ -193,7 +193,7 @@ export default function TransactionForm({
             </label>
 
             <label
-              className="flex flex-col gap-inline-gap text-label text-neutral-800"
+              className="flex flex-col gap-badge-inset text-label text-neutral-700"
               htmlFor="transaction-amount"
             >
               Valor
@@ -202,7 +202,7 @@ export default function TransactionForm({
                   amountError ? "transaction-amount-error" : undefined
                 }
                 aria-invalid={amountError !== undefined}
-                className="w-full rounded-sm border border-border-soft bg-neutral-50 p-control-inset text-body text-neutral-950 shadow-sm transition-colors placeholder:text-neutral-400 hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-600"
+                className="w-full rounded-sm border border-border-soft bg-neutral-100 p-control-inset text-body text-neutral-950 shadow-sm transition-colors placeholder:text-neutral-400 hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-600 aria-invalid:border-danger-200 aria-invalid:bg-danger-50/30"
                 id="transaction-amount"
                 inputMode="decimal"
                 onChange={(event) => handleAmountChange(event.target.value)}
@@ -212,7 +212,7 @@ export default function TransactionForm({
               />
               {amountError && (
                 <span
-                  className="text-caption text-destructive"
+                  className="text-caption text-danger-600"
                   id="transaction-amount-error"
                   role="alert"
                 >
@@ -222,7 +222,7 @@ export default function TransactionForm({
             </label>
           </div>
 
-          <div className="flex flex-col gap-inline-gap">
+          <div className="flex flex-col gap-heading-gap">
             <h2 className="flex items-center gap-inline-gap text-section-title text-neutral-950">
               <CircleDollarSign
                 aria-hidden="true"
@@ -232,7 +232,7 @@ export default function TransactionForm({
               Tipo
             </h2>
 
-            <fieldset className="grid grid-cols-2 gap-inline-gap">
+            <fieldset className="grid grid-cols-1 gap-inline-gap sm:grid-cols-2">
               <legend className="sr-only">Tipo</legend>
 
               {(
@@ -242,7 +242,7 @@ export default function TransactionForm({
                 ][]
               ).map(([value, label]) => (
                 <label
-                  className="flex cursor-pointer items-center gap-inline-gap rounded-sm border border-border-soft bg-neutral-50 px-control-inline py-control-block text-body text-neutral-800 transition-colors hover:border-neutral-300 has-checked:border-base-600 has-checked:bg-base-50 has-checked:text-base-950"
+                  className="flex cursor-pointer items-center gap-inline-gap rounded-sm border border-border-soft bg-neutral-100 px-control-inline py-control-block text-body font-medium text-neutral-700 transition-colors hover:border-neutral-300 hover:bg-neutral-50 has-checked:border-base-400 has-checked:bg-base-50 has-checked:text-base-950 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-base-600"
                   key={value}
                 >
                   <input
@@ -260,14 +260,14 @@ export default function TransactionForm({
           </div>
 
           <div className="grid grid-cols-1 gap-group-gap sm:grid-cols-2">
-            <div className="flex min-w-0 flex-col gap-inline-gap">
+            <div className="flex min-w-0 flex-col gap-heading-gap">
               <h2 className="flex items-center gap-inline-gap text-section-title text-neutral-950">
                 <Tags aria-hidden="true" className="text-base-600" size={18} />
                 Categoria
               </h2>
 
-              <Card className="flex h-80 min-h-0 flex-col p-control-inset">
-                <fieldset className="flex min-h-0 flex-col gap-inline-gap overflow-y-auto">
+              <Card className="flex h-80 min-h-0 flex-col bg-neutral-100/40 p-control-inset">
+                <fieldset className="flex min-h-0 flex-col gap-inline-gap overflow-y-auto pr-badge-inset">
                   <legend className="sr-only">Categoria</legend>
 
                   <CategoryOptions
@@ -281,7 +281,7 @@ export default function TransactionForm({
               </Card>
             </div>
 
-            <div className="flex min-w-0 flex-col gap-inline-gap">
+            <div className="flex min-w-0 flex-col gap-heading-gap">
               <h2 className="flex items-center gap-inline-gap text-section-title text-neutral-950">
                 <CalendarDays
                   aria-hidden="true"
@@ -291,7 +291,7 @@ export default function TransactionForm({
                 Data
               </h2>
 
-              <Card className="flex justify-center p-control-inset">
+              <Card className="flex justify-center bg-neutral-100/40 p-control-inset">
                 <Calendar
                   className="w-full"
                   mode="single"
@@ -308,7 +308,7 @@ export default function TransactionForm({
               </Card>
 
               {dateError && (
-                <span className="text-caption text-destructive" role="alert">
+                <span className="text-caption text-danger-600" role="alert">
                   {translate("error", dateError)}
                 </span>
               )}
@@ -316,7 +316,7 @@ export default function TransactionForm({
           </div>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-end gap-inline-gap border-t border-border-soft px-card-inset pt-heading-gap pb-card-inset">
+        <footer className="flex flex-wrap items-center justify-end gap-inline-gap border-t border-border-soft bg-neutral-50 px-card-inset pt-heading-gap pb-card-inset">
           <Button
             onClick={handleClose}
             text="Cancelar"

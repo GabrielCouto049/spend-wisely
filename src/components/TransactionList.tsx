@@ -13,13 +13,14 @@ import { useMemo, useState } from "react";
 import type { StoreTransaction } from "@/types/Transaction";
 
 import emptyStateReceipt from "@/assets/images/emptyStateReceipt.svg";
-import { formatCurrency, formatDate } from "@/utils/formatters";
+import { cn } from "@/libs/cn";
 import {
   type TransactionProps,
   transactionPropsLabels,
   transactionPropsOrder,
 } from "@/libs/transactionPropsLabels";
 import { useGlobalStore } from "@/store/useGlobalStore";
+import { formatCurrency, formatDate } from "@/utils/formatters";
 import sortTransactions from "@/utils/sortTransactions";
 import { translate } from "@/utils/translate";
 
@@ -85,9 +86,16 @@ export default function TransactionList() {
   }
 
   return (
-    <section className="p-page-inset">
-      <header className="mb-section-gap flex flex-row items-center justify-between gap-inline-gap">
-        <h1 className="text-page-title">Lista de transações</h1>
+    <section className="mx-auto flex w-full max-w-7xl flex-col p-page-inset">
+      <header className="mb-section-gap flex flex-col gap-group-gap sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-inline-gap">
+          <p className="text-label tracking-wide text-neutral-500 uppercase">
+            Movimentações
+          </p>
+          <h1 className="text-page-title text-neutral-950">
+            Lista de transações
+          </h1>
+        </div>
 
         <div className="flex items-center gap-inline-gap">
           <PDFDownloadLink
@@ -114,37 +122,33 @@ export default function TransactionList() {
         </div>
       </header>
 
-      <div className="mb-group-gap flex items-center gap-inline-gap">
-        <label
-          className="text-label text-neutral-800"
-          htmlFor="sorting-criteria"
-        >
-          Ordenar por:
-        </label>
+      <div className="mb-group-gap flex flex-col gap-inline-gap rounded-sm sm:flex-row sm:items-center">
+        <div className="flex items-center gap-inline-gap">
+          <div className="relative min-w-48">
+            <select
+              aria-label="Ordenar por:"
+              className="w-full cursor-pointer appearance-none rounded-sm border border-border-soft bg-neutral-100 py-2 pr-10 pl-control-inline text-body text-[15px] text-neutral-950 transition-colors hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-600"
+              id="sorting-criteria"
+              onChange={(event) => {
+                if (isTransactionProps(event.target.value)) {
+                  setSortingCriteria(event.target.value);
+                }
+              }}
+              value={sortingCriteria}
+            >
+              {transactionPropsOptions.map(({ label, value }) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
 
-        <div className="relative">
-          <select
-            className="w-full cursor-pointer appearance-none rounded-sm border border-border-soft bg-neutral-50 py-control-block pr-10 pl-control-inline text-body text-neutral-950 shadow-sm transition-colors hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-600"
-            id="sorting-criteria"
-            onChange={(event) => {
-              if (isTransactionProps(event.target.value)) {
-                setSortingCriteria(event.target.value);
-              }
-            }}
-            value={sortingCriteria}
-          >
-            {transactionPropsOptions.map(({ label, value }) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-
-          <ChevronDown
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-control-inset -translate-y-1/2 text-neutral-500"
-            size={16}
-          />
+            <ChevronDown
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 right-control-inset -translate-y-1/2 text-neutral-500"
+              size={16}
+            />
+          </div>
         </div>
 
         <Button
@@ -162,15 +166,15 @@ export default function TransactionList() {
 
       <div className="overflow-x-auto rounded-sm border border-border-soft bg-neutral-50 shadow-soft">
         {sortedTransactions.length > 0 ? (
-          <table className="w-full">
-            <thead className="bg-neutral-100">
+          <table className="w-full min-w-176">
+            <thead className="bg-neutral-100/80">
               <tr className="border-b border-border-soft">
                 {[
                   ...transactionPropsOptions,
                   { label: "Opções", value: "options" },
                 ].map(({ label, value }) => (
                   <th
-                    className="p-cell-inset text-left text-label text-neutral-800"
+                    className="px-cell-inset py-control-inset text-left text-label tracking-wide text-neutral-600 uppercase"
                     key={value}
                     scope="col"
                   >
@@ -192,17 +196,21 @@ export default function TransactionList() {
             </tbody>
           </table>
         ) : (
-          <div className="flex flex-col items-center justify-center gap-group-gap p-card-inset">
+          <div className="flex flex-col items-center justify-center gap-group-gap px-card-inset py-section-gap text-center">
             <img
-              alt="Nenhuma transação criada"
-              className="aspect-square w-full max-w-80"
+              alt=""
+              className="aspect-square w-full max-w-56 opacity-80"
               loading="lazy"
               src={emptyStateReceipt}
             />
-            <p className="text-caption">
-              Nenhuma transação criada. Crie uma para ver sua lista de
-              transações
-            </p>
+            <div className="flex max-w-md flex-col gap-badge-inset">
+              <p className="text-label text-neutral-800">
+                Nenhuma transação criada
+              </p>
+              <p className="text-caption text-neutral-600">
+                Crie sua primeira transação para acompanhar sua movimentação.
+              </p>
+            </div>
           </div>
         )}
       </div>
@@ -250,7 +258,7 @@ export default function TransactionList() {
       <Button
         ariaLabel="Criar Transação"
         big
-        className="fixed right-10 bottom-30 md:hidden"
+        className="fixed right-6 bottom-24 shadow-card md:hidden"
         Icon={Plus}
         onClick={openNewTransaction}
         toolTip="Criar Transação"
@@ -273,22 +281,37 @@ function TransactionRow({
   transaction: StoreTransaction;
 }) {
   return (
-    <tr className="border-b border-border-soft transition-colors hover:bg-base-50">
-      <td className="p-cell-inset">{transaction.title}</td>
+    <tr className="border-b border-border-soft transition-colors last:border-b-0 hover:bg-neutral-100/60">
+      <td className="px-cell-inset py-control-inset text-body font-medium text-neutral-900">
+        {transaction.title}
+      </td>
 
-      <td className="p-cell-inset text-amount text-neutral-950">
+      <td className="px-cell-inset py-control-inset text-amount text-neutral-950">
         {formatCurrency(transaction.amount)}
       </td>
 
-      <td className="p-cell-inset">{translate("type", transaction.type)}</td>
+      <td className="px-cell-inset py-control-inset">
+        <span
+          className={cn(
+            "inline-flex rounded-sm px-inline-gap py-badge-inset text-caption font-medium",
+            transaction.type === "income"
+              ? "bg-success-50 text-success-600"
+              : "bg-danger-50 text-danger-600",
+          )}
+        >
+          {translate("type", transaction.type)}
+        </span>
+      </td>
 
-      <td className="p-cell-inset">
+      <td className="px-cell-inset py-control-inset text-body text-neutral-700">
         {translate("category", transaction.category)}
       </td>
 
-      <td className="p-cell-inset">{formatDate(transaction.date)}</td>
+      <td className="px-cell-inset py-control-inset text-body text-neutral-600">
+        {formatDate(transaction.date)}
+      </td>
 
-      <td className="p-cell-inset">
+      <td className="px-cell-inset py-control-inset">
         <div className="flex items-center gap-inline-gap">
           <Button
             ariaLabel={`Editar ${transaction.title}`}
@@ -299,10 +322,11 @@ function TransactionRow({
           />
           <Button
             ariaLabel={`Excluir ${transaction.title}`}
+            className="text-danger-600 hover:bg-danger-50 hover:text-danger-600"
             Icon={Trash2}
             onClick={onDelete}
             toolTip="Excluir"
-            variant="destructive"
+            variant="ghost"
           />
         </div>
       </td>

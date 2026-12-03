@@ -35,7 +35,7 @@ export default function Overlay({
   return (
     <dialog
       aria-labelledby={titleId}
-      className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-sm border-0 bg-white p-0 shadow-soft"
+      className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-sm border border-border-soft bg-neutral-50 p-0 shadow-card"
       closedby="any"
       onClose={() => {
         if (open) onClose();
@@ -57,7 +57,7 @@ export default function Overlay({
           />
         </header>
 
-        {open && children}
+        {open && <div className="min-h-0 flex-1">{children}</div>}
       </section>
     </dialog>
   );

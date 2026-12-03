@@ -5,8 +5,8 @@ import { createTw } from "@react-pdf/tailwind";
 
 import type { StoreTransaction } from "@/types/Transaction";
 
-import { formatCurrency, formatDate } from "@/utils/formatters";
 import { transactionPropsOrder } from "@/libs/transactionPropsLabels";
+import { formatCurrency, formatDate } from "@/utils/formatters";
 import { translate } from "@/utils/translate";
 
 const tw = createTw({

@@ -33,10 +33,10 @@ export default function Toast() {
   return (
     <div
       className={cn(
-        "fixed inset-auto top-6 left-1/2 z-50 m-0 max-w-sm -translate-x-1/2 animate-in rounded-sm border p-card-inset shadow-[0_12px_32px_rgba(22,29,39,0.18)] duration-300 fade-in slide-in-from-top-4",
+        "fixed inset-auto top-6 left-1/2 z-50 m-0 w-[min(calc(100%-2rem),28rem)] -translate-x-1/2 animate-in rounded-sm border p-card-inset shadow-card duration-300 fade-in slide-in-from-top-4",
         hasErrors
-          ? "border-red-200 bg-red-50 text-red-900"
-          : "border-green-200 bg-green-50 text-green-900",
+          ? "border-danger-200 bg-danger-50 text-danger-950"
+          : "border-success-200 bg-success-50 text-success-950",
       )}
       popover="manual"
       ref={ref}
@@ -54,7 +54,7 @@ export default function Toast() {
               >
                 <Icon
                   aria-hidden="true"
-                  className="mt-0.5 shrink-0 text-red-600"
+                  className="mt-0.5 shrink-0 text-danger-600"
                   size={18}
                 />
                 {translate("error", error)}
@@ -66,7 +66,7 @@ export default function Toast() {
         <p className="flex items-start gap-inline-gap text-label">
           <CircleCheck
             aria-hidden="true"
-            className="shrink-0 text-green-600"
+            className="mt-0.5 shrink-0 text-success-600"
             size={18}
           />
           {toastMessage}

@@ -9,19 +9,20 @@ type ButtonVariant = "destructive" | "ghost" | "primary" | "secondary";
 
 const variantClasses: Record<ButtonVariant, string> = {
   destructive:
-    "border-destructive bg-destructive text-neutral-50 shadow-soft hover:brightness-110",
-  ghost: "border-transparent bg-transparent text-base-950 hover:bg-base-50",
+    "border-danger-600 bg-danger-600 text-neutral-50 shadow-soft hover:bg-danger-600/90",
+  ghost:
+    "border-transparent bg-transparent text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950",
   primary:
-    "border-base-600 bg-base-600 text-neutral-50 shadow-soft hover:brightness-110",
+    "border-base-600 bg-base-600 text-neutral-50 shadow-soft hover:bg-base-600/90",
   secondary:
-    "border-border-soft bg-neutral-100 text-neutral-950 hover:bg-neutral-200",
+    "border-border-soft bg-neutral-50 text-neutral-900 hover:bg-neutral-100 hover:text-neutral-950",
 };
 
 const disabledClasses: Record<ButtonVariant, string> = {
-  destructive: "border-neutral-200 bg-neutral-100 text-neutral-400",
+  destructive: "border-neutral-200 bg-neutral-100 text-neutral-400 shadow-none",
   ghost: "border-transparent bg-transparent text-neutral-400",
-  primary: "border-base-200 bg-base-200 text-base-950 shadow-none",
-  secondary: "border-border-soft bg-neutral-100 text-neutral-400",
+  primary: "border-neutral-200 bg-neutral-200 text-neutral-500 shadow-none",
+  secondary: "border-border-soft bg-neutral-100 text-neutral-400 shadow-none",
 };
 
 type ButtonBaseProps = {
@@ -69,7 +70,7 @@ export default function Button({
             aria-label={ariaLabel}
             className={cn(
               "inline-flex cursor-pointer items-center justify-center gap-inline-gap rounded-sm border px-control-inline py-control-block text-action transition-[background-color,filter,box-shadow,transform] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-600 active:scale-98 disabled:cursor-not-allowed disabled:opacity-50",
-              big ? "min-h-11 text-base" : "min-h-9",
+              big ? "min-h-11 px-control-inline py-control-block" : "min-h-9",
               !text && (big ? "size-11 px-0" : "size-9 px-0"),
               disabled ? disabledClasses[variant] : variantClasses[variant],
               className,

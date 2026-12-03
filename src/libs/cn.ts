@@ -5,7 +5,6 @@ import { extendTailwindMerge } from "tailwind-merge";
 const spacing = [
   "badge-inset",
   "inline-gap",
-  "label-control",
   "control-block",
   "heading-gap",
   "control-inset",
@@ -16,7 +15,6 @@ const spacing = [
   "group-gap",
   "section-gap",
   "page-inset",
-  "shell-inset",
 ];
 
 const typography = [

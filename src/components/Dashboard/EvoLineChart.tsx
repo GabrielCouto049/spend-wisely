@@ -9,8 +9,8 @@ import {
   YAxis,
 } from "recharts";
 
-import { formatMonth } from "@/utils/formatters";
 import { useGlobalStore } from "@/store/useGlobalStore";
+import { formatMonth } from "@/utils/formatters";
 
 import ChartEmptyState from "./ChartEmptyState";
 
@@ -35,32 +35,57 @@ export default function EvoLineChart() {
     <ResponsiveContainer height={280} width="100%">
       <LineChart
         data={chartData}
-        margin={{ bottom: 0, left: 0, right: 8, top: 8 }}
+        margin={{ bottom: 0, left: -12, right: 8, top: 8 }}
       >
         <CartesianGrid
           stroke="var(--color-neutral-200)"
-          strokeDasharray="3 3"
+          strokeDasharray="4 4"
+          vertical={false}
         />
-        <XAxis dataKey="month" />
-        <YAxis />
-        <Tooltip />
-        <Legend />
+        <XAxis
+          axisLine={false}
+          dataKey="month"
+          tick={{ fill: "var(--color-neutral-600)", fontSize: 12 }}
+          tickLine={false}
+          tickMargin={10}
+        />
+        <YAxis
+          axisLine={false}
+          tick={{ fill: "var(--color-neutral-600)", fontSize: 12 }}
+          tickLine={false}
+          width={52}
+        />
+        <Tooltip
+          contentStyle={{
+            background: "var(--color-neutral-50)",
+            border: "1px solid var(--color-border-soft)",
+            borderRadius: "0.375rem",
+            boxShadow: "var(--shadow-soft)",
+            color: "var(--color-neutral-950)",
+          }}
+          cursor={{ stroke: "var(--color-neutral-300)" }}
+          labelStyle={{ color: "var(--color-neutral-700)", fontWeight: 600 }}
+        />
+        <Legend
+          iconType="circle"
+          wrapperStyle={{ color: "var(--color-neutral-700)", fontSize: "0.8125rem" }}
+        />
         <Line
-          activeDot={{ r: 7 }}
+          activeDot={{ r: 5 }}
           dataKey="expenses"
-          dot={{ r: 5 }}
+          dot={{ fill: "var(--color-danger-600)", r: 3, strokeWidth: 0 }}
           name="Gastos"
-          stroke="var(--color-neutral-800)"
-          strokeWidth={2}
+          stroke="var(--color-danger-600)"
+          strokeWidth={2.5}
           type="monotone"
         />
         <Line
-          activeDot={{ r: 7 }}
+          activeDot={{ r: 5 }}
           dataKey="income"
-          dot={{ r: 5 }}
+          dot={{ fill: "var(--color-success-600)", r: 3, strokeWidth: 0 }}
           name="Ganhos"
-          stroke="var(--color-base-600)"
-          strokeWidth={2}
+          stroke="var(--color-success-600)"
+          strokeWidth={2.5}
           type="monotone"
         />
       </LineChart>

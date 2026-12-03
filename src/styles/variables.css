@@ -1,55 +1,72 @@
 @font-face {
-  font-family: "DM Sans";
-  src: url("../assets/fonts/DMSans-Variable.ttf");
+  font-family: "Roboto";
+  src: url("../assets/fonts/Roboto-Variable.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
 }
 
 @theme {
   /* Tipografia */
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --text-caption: 0.75rem;
-  --text-caption--line-height: 1.5;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
 
-  --text-label: 0.875rem;
-  --text-label--line-height: 1.5;
+  --text-label: 0.9rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.01em;
 
   --text-body: 1rem;
-  --text-body--line-height: 1.5;
+  --text-body--line-height: 1.6;
 
-  --text-brand: 1.125rem;
-  --text-brand--line-height: 1.333;
+  --text-brand: 1.25rem;
+  --text-brand--line-height: 1.2;
+  --text-brand--letter-spacing: -0.015em;
 
   --text-section-title: 1.1rem;
-  --text-section-title--line-height: 1.4;
+  --text-section-title--line-height: 1.3;
 
-  --text-page-title: 1.85rem;
-  --text-page-title--line-height: 1.25;
+  --text-page-title: clamp(1.75rem, 1.45rem + 0.8vw, 2.25rem);
+  --text-page-title--line-height: 1.15;
+  --text-page-title--letter-spacing: -0.02em;
 
-  --text-highlight: 2.5rem;
-  --text-highlight--line-height: 1.2;
+  --text-highlight: clamp(2rem, 1.7rem + 1vw, 2.75rem);
+  --text-highlight--line-height: 1.1;
+  --text-highlight--letter-spacing: -0.025em;
 
   --font-weight-regular: var(--font-weight-normal);
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
 
   /* Cores */
-  --color-neutral-50: #f6f8fb;
-  --color-neutral-100: #e9edf4;
-  --color-neutral-200: #d6dde8;
-  --color-neutral-300: #bdc8d8;
-  --color-neutral-400: #9aa8bd;
-  --color-neutral-500: #78889f;
-  --color-neutral-600: #5b6b82;
-  --color-neutral-700: #465469;
-  --color-neutral-800: #333f50;
-  --color-neutral-900: #252f3d;
-  --color-neutral-950: #161d27;
+  --color-neutral-50: #fbfcfe;
+  --color-neutral-100: #f2f5f9;
+  --color-neutral-200: #e3e9f2;
+  --color-neutral-300: #cfd9e6;
+  --color-neutral-400: #9fb0c5;
+  --color-neutral-500: #73859d;
+  --color-neutral-600: #566982;
+  --color-neutral-700: #3f5168;
+  --color-neutral-800: #2b394d;
+  --color-neutral-900: #1d2938;
+  --color-neutral-950: #131c28;
 
-  --color-base-50: #f0f5ff;
-  --color-base-200: #b5cfff;
-  --color-base-400: #5e92ff;
-  --color-base-600: #0022ff;
-  --color-base-950: #000079;
+  --color-base-50: #eef4ff;
+  --color-base-200: #bfd4ff;
+  --color-base-400: #6a9cff;
+  --color-base-600: #2f63e0;
+  --color-base-950: #0d2f7a;
+
+  --color-success-50: #edf9f2;
+  --color-success-200: #bfe6cd;
+  --color-success-600: #238555;
+  --color-success-950: #0f3d27;
+
+  --color-danger-50: #fff1f2;
+  --color-danger-200: #fecdd3;
+  --color-danger-600: #dc2626;
+  --color-danger-950: #7f1d1d;
 
   --color-chart-1: #2563eb;
   --color-chart-2: #16a34a;
@@ -67,90 +84,113 @@
   --color-destructive: #dc2626;
 
   /* Bordas e sombras */
-  --radius-sm: 0.25rem;
+  --radius-sm: 0.375rem;
   --radius: var(--radius-sm);
-  --color-border-soft: var(--color-neutral-200);
-  --shadow-soft: 0 1px 2px rgb(22 29 39 / 0.05),
-    0 4px 12px rgb(22 29 39 / 0.04);
+  --color-border-soft: color-mix(in oklab, var(--color-neutral-300) 70%, transparent);
+  --shadow-soft: 0 1px 2px rgb(19 28 40 / 0.04),
+    0 8px 24px rgb(19 28 40 / 0.04);
+  --shadow-card: 0 1px 2px rgb(19 28 40 / 0.03),
+    0 12px 28px rgb(19 28 40 / 0.05);
 
   /* Espaçamento */
+  /* Espaço mínimo para detalhes compactos */
   --spacing-badge-inset: calc(var(--spacing) * 1);
+  /* Espaço entre itens próximos */
   --spacing-inline-gap: calc(var(--spacing) * 2);
-  --spacing-label-control: calc(var(--spacing) * 2);
-  --spacing-control-block: calc(var(--spacing) * 2);
-  --spacing-heading-gap: calc(var(--spacing) * 3);
-  --spacing-control-inset: calc(var(--spacing) * 3);
+  /* Preenchimento vertical de controles */
+  --spacing-control-block: calc(var(--spacing) * 2.5);
+  /* Separação após títulos */
+  --spacing-heading-gap: calc(var(--spacing) * 4);
+  /* Preenchimento interno de campos e controles */
+  --spacing-control-inset: calc(var(--spacing) * 3.5);
+  /* Preenchimento horizontal de controles */
   --spacing-control-inline: calc(var(--spacing) * 4);
+  /* Preenchimento interno de células */
   --spacing-cell-inset: calc(var(--spacing) * 4);
+  /* Preenchimento interno de cards */
   --spacing-card-inset: calc(var(--spacing) * 6);
+  /* Preenchimento de painéis estruturais */
   --spacing-panel-inset: calc(var(--spacing) * 6);
+  /* Espaço entre grupos relacionados */
   --spacing-group-gap: calc(var(--spacing) * 6);
-  --spacing-section-gap: calc(var(--spacing) * 8);
-  --spacing-page-inset: calc(var(--spacing) * 10);
-  --spacing-shell-inset: calc(var(--spacing) * 12);
+  /* Espaço entre seções */
+  --spacing-section-gap: calc(var(--spacing) * 10);
+  /* Preenchimento das margens da página */
+  --spacing-page-inset: calc(var(--spacing) * 12);
 }
 
 @media screen and (max-width: 768px) {
-  /*Espaçamento 25% menor para celulares*/
+  /* Espaçamento mais compacto para telas menores */
   :root {
     --spacing-badge-inset: calc(var(--spacing) * 0.75);
     --spacing-inline-gap: calc(var(--spacing) * 1.5);
-    --spacing-label-control: calc(var(--spacing) * 1.5);
-    --spacing-control-block: calc(var(--spacing) * 1.5);
-    --spacing-heading-gap: calc(var(--spacing) * 2.5);
-    --spacing-control-inset: calc(var(--spacing) * 2.5);
-    --spacing-control-inline: calc(var(--spacing) * 3);
+    --spacing-control-block: calc(var(--spacing) * 2);
+    --spacing-heading-gap: calc(var(--spacing) * 3);
+    --spacing-control-inset: calc(var(--spacing) * 3);
+    --spacing-control-inline: calc(var(--spacing) * 3.5);
     --spacing-cell-inset: calc(var(--spacing) * 3);
     --spacing-card-inset: calc(var(--spacing) * 5);
     --spacing-panel-inset: calc(var(--spacing) * 5);
     --spacing-group-gap: calc(var(--spacing) * 5);
-    --spacing-section-gap: calc(var(--spacing) * 6);
-    --spacing-page-inset: calc(var(--spacing) * 6);
-    --spacing-shell-inset: calc(var(--spacing) * 8);
+    --spacing-section-gap: calc(var(--spacing) * 7);
+    --spacing-page-inset: calc(var(--spacing) * 5);
   }
 }
 
 .dark {
   /* Cores */
-  --color-neutral-50: #161d27;
-  --color-neutral-100: #252f3d;
-  --color-neutral-200: #333f50;
-  --color-neutral-300: #465469;
-  --color-neutral-400: #5b6b82;
-  --color-neutral-500: #78889f;
-  --color-neutral-600: #9aa8bd;
-  --color-neutral-700: #bdc8d8;
-  --color-neutral-800: #d6dde8;
-  --color-neutral-900: #e9edf4;
-  --color-neutral-950: #f6f8fb;
+  --color-neutral-50: #182231;
+  --color-neutral-100: #111a27;
+  --color-neutral-200: #253247;
+  --color-neutral-300: #34465f;
+  --color-neutral-400: #5e728d;
+  --color-neutral-500: #8195ae;
+  --color-neutral-600: #a5b5ca;
+  --color-neutral-700: #c5d1df;
+  --color-neutral-800: #dce5ef;
+  --color-neutral-900: #edf2f8;
+  --color-neutral-950: #f8fbff;
 
-  --color-base-50: #000079;
-  --color-base-200: #0016b8;
-  --color-base-400: #416eff;
-  --color-base-600: #7da2ff;
-  --color-base-950: #f0f5ff;
+  --color-base-50: #162b52;
+  --color-base-200: #254a86;
+  --color-base-400: #6b9cff;
+  --color-base-600: #8eb5ff;
+  --color-base-950: #eaf2ff;
 
-  --color-chart-1: #60a5fa;
-  --color-chart-2: #4ade80;
-  --color-chart-3: #f87171;
-  --color-chart-4: #facc15;
-  --color-chart-5: #c084fc;
-  --color-chart-6: #22d3ee;
-  --color-chart-7: #fb923c;
-  --color-chart-8: #f472b6;
-  --color-chart-9: #a3e635;
-  --color-chart-10: #2dd4bf;
-  --color-chart-11: #fbbf24;
-  --color-chart-12: #94a3b8;
+  --color-success-50: #143326;
+  --color-success-200: #245f45;
+  --color-success-600: #6ad09d;
+  --color-success-950: #e9fbf2;
 
-  --color-destructive: #f87171;
+  --color-danger-50: #3a1d24;
+  --color-danger-200: #7a3340;
+  --color-danger-600: #ff8d98;
+  --color-danger-950: #fff1f3;
+
+  --color-chart-1: #8eb5ff;
+  --color-chart-2: #6ad09d;
+  --color-chart-3: #ff8d98;
+  --color-chart-4: #ffd166;
+  --color-chart-5: #c9a0ff;
+  --color-chart-6: #67d7e6;
+  --color-chart-7: #ffb074;
+  --color-chart-8: #ff9ac2;
+  --color-chart-9: #b7de73;
+  --color-chart-10: #73d8c6;
+  --color-chart-11: #ffc46b;
+  --color-chart-12: #a5b5ca;
+
+  --color-destructive: var(--color-danger-600);
 
   /* Bordas e sombras */
-  --color-border-soft: var(--color-neutral-100);
+  --color-border-soft: color-mix(in oklab, var(--color-neutral-300) 75%, transparent);
 
   --shadow-soft:
-    0 1px 2px rgb(0 0 0 / 0.2),
-    0 4px 12px rgb(0 0 0 / 0.15);
+    0 1px 2px rgb(0 0 0 / 0.25),
+    0 10px 28px rgb(0 0 0 / 0.22);
+  --shadow-card:
+    0 1px 2px rgb(0 0 0 / 0.22),
+    0 14px 32px rgb(0 0 0 / 0.24);
 }
 
 /* Utilitários de tipografia */
@@ -158,25 +198,32 @@
   font-size: var(--text-page-title);
   line-height: var(--text-page-title--line-height);
   font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-page-title--letter-spacing);
+  text-wrap: balance;
 }
 
 @utility text-highlight-value {
   font-size: var(--text-highlight);
   line-height: var(--text-highlight--line-height);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-highlight--letter-spacing);
   font-variant-numeric: tabular-nums;
+  text-wrap: balance;
 }
 
 @utility text-section-title {
   font-size: var(--text-section-title);
   line-height: var(--text-section-title--line-height);
   font-weight: var(--font-weight-medium);
+  text-wrap: balance;
 }
 
 @utility text-brand {
   font-size: var(--text-brand);
   line-height: var(--text-brand--line-height);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--text-brand--letter-spacing);
+  text-wrap: balance;
 }
 
 @utility text-body {
@@ -186,21 +233,24 @@
 }
 
 @utility text-nav-link {
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-  font-weight: var(--font-weight-regular);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--text-label--letter-spacing);
 }
 
 @utility text-action {
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
+  font-size: var(--text-label);
+  line-height: 1.2;
   font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-label--letter-spacing);
 }
 
 @utility text-label {
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
   font-weight: var(--font-weight-medium);
+  letter-spacing: var(--text-label--letter-spacing);
 }
 
 @utility text-caption {
@@ -212,6 +262,6 @@
 @utility text-amount {
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   font-variant-numeric: tabular-nums;
 }

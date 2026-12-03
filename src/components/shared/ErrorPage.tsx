@@ -17,14 +17,16 @@ export default function ErrorPage() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-control-inset bg-neutral-50 p-card-inset text-center text-body">
-      <span className="grid size-12 place-items-center rounded-sm border border-border-soft bg-base-50 text-base-600 shadow-soft">
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-group-gap bg-neutral-100 p-page-inset text-center text-body">
+      <span className="grid size-14 place-items-center rounded-sm border border-danger-200 bg-danger-50 text-danger-600 shadow-soft">
         <CircleAlert aria-hidden="true" size={24} />
       </span>
-      <h1 className="text-page-title text-neutral-950">{title}</h1>
-      <p className="text-body text-neutral-800">{message}</p>
+      <div className="flex max-w-lg flex-col gap-inline-gap">
+        <h1 className="text-page-title text-neutral-950">{title}</h1>
+        <p className="text-body text-neutral-600">{message}</p>
+      </div>
       <Link
-        className="rounded-sm border border-border-soft px-control-inline py-control-block text-action text-base-600 shadow-soft transition-colors hover:bg-base-50 hover:text-base-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-600"
+        className="inline-flex items-center justify-center rounded-sm border border-border-soft bg-neutral-50 px-control-inline py-control-block text-action text-neutral-900 shadow-soft transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-600"
         to="/"
       >
         Voltar ao início
