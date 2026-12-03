@@ -87,7 +87,7 @@ export default function TransactionList() {
 
   return (
     <section className="mx-auto flex w-full max-w-7xl flex-col p-page-inset">
-      <header className="mb-section-gap flex flex-col gap-group-gap sm:flex-row sm:items-end sm:justify-between">
+      <header className="mb-section-gap flex items-end justify-between gap-group-gap">
         <div className="flex flex-col gap-inline-gap">
           <p className="text-label tracking-wide text-neutral-500 uppercase">
             Movimentações
@@ -122,33 +122,31 @@ export default function TransactionList() {
         </div>
       </header>
 
-      <div className="mb-group-gap flex flex-col gap-inline-gap rounded-sm sm:flex-row sm:items-center">
-        <div className="flex items-center gap-inline-gap">
-          <div className="relative min-w-48">
-            <select
-              aria-label="Ordenar por:"
-              className="w-full cursor-pointer appearance-none rounded-sm border border-border-soft bg-neutral-100 py-2 pr-10 pl-control-inline text-body text-[15px] text-neutral-950 transition-colors hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-600"
-              id="sorting-criteria"
-              onChange={(event) => {
-                if (isTransactionProps(event.target.value)) {
-                  setSortingCriteria(event.target.value);
-                }
-              }}
-              value={sortingCriteria}
-            >
-              {transactionPropsOptions.map(({ label, value }) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
+      <div className="flex items-center gap-inline-gap mb-section-gap">
+        <div className="relative w-48">
+          <select
+            aria-label="Ordenar por:"
+            className="w-full cursor-pointer appearance-none rounded-sm border border-border-soft bg-neutral-100 py-2 pr-10 pl-control-inline text-body text-[15px] text-neutral-950 transition-colors hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-600"
+            id="sorting-criteria"
+            onChange={(event) => {
+              if (isTransactionProps(event.target.value)) {
+                setSortingCriteria(event.target.value);
+              }
+            }}
+            value={sortingCriteria}
+          >
+            {transactionPropsOptions.map(({ label, value }) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
 
-            <ChevronDown
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-control-inset -translate-y-1/2 text-neutral-500"
-              size={16}
-            />
-          </div>
+          <ChevronDown
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 right-control-inset -translate-y-1/2 text-neutral-500"
+            size={16}
+          />
         </div>
 
         <Button
