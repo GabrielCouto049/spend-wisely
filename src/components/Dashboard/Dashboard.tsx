@@ -34,7 +34,7 @@ export default function Dashboard() {
         <p className="text-label tracking-wide text-neutral-500 uppercase">
           Visão geral
         </p>
-        <h1 className="text-page-title text-neutral-950">Dashboard</h1>   
+        <h1 className="text-page-title text-neutral-950">Dashboard</h1>
       </header>
 
       <div className="mb-section-gap grid grid-cols-1 gap-group-gap md:grid-cols-2">
@@ -44,11 +44,9 @@ export default function Dashboard() {
       </div>
 
       <div className="mb-section-gap flex flex-col gap-heading-gap">
-        <div className="flex flex-col gap-badge-inset">
-          <h2 className="text-section-title text-neutral-950">
-            Evolução Gastos X Ganhos
-          </h2>
-        </div>
+        <h2 className="text-section-title text-neutral-950">
+          Evolução Gastos X Ganhos
+        </h2>
         <Card className="p-card-inset">
           <EvoLineChart />
         </Card>
@@ -56,22 +54,18 @@ export default function Dashboard() {
 
       <div className="grid grid-cols-1 gap-group-gap xl:grid-cols-2">
         <div className="flex flex-col gap-heading-gap">
-          <div className="flex flex-col gap-badge-inset">
-            <h2 className="text-section-title text-neutral-950">
-              Distribuição de gastos
-            </h2>
-          </div>
+          <h2 className="text-section-title text-neutral-950">
+            Distribuição de gastos
+          </h2>
           <Card className="flex min-h-88 items-center justify-center p-card-inset">
             <DistPieChart />
           </Card>
         </div>
 
         <div className="flex flex-col gap-heading-gap">
-          <div className="flex flex-col gap-badge-inset">
-            <h2 className="text-section-title text-neutral-950">
-              Gastos por categoria
-            </h2>
-          </div>
+          <h2 className="text-section-title text-neutral-950">
+            Gastos por categoria
+          </h2>
           <Card className="min-h-88 p-card-inset">
             <CategoryStackedBarChart />
           </Card>
